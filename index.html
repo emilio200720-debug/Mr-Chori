@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR CHORI | MR CHORI</title>
+  <style>
+    /* ===== 1. COLORES Y ESTILOS GENERALES ===== */
+    :root {
+      --color-principal: #8b1e1e;     /* Rojo parrilla / borgoña */
+      --color-secundario: #d97706;    /* Dorado / mostaza */
+      --color-fondo: #faf8f5;         /* Crema suave */
+      --color-tarjeta: #ffffff;
+      --color-texto: #222222;
+      --color-texto-suave: #555555;
+      --color-oscuro: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+    }
+
+    /* ===== 2. ENCABEZADO / MENÚ ===== */
+    header {
+      background-color: var(--color-oscuro);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--color-secundario);
+    }
+
+    nav a {
+      color: #e5e5e5;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--color-secundario);
+    }
+
+    /* ===== 3. BANNER PRINCIPAL (HERO) ===== */
+    .hero {
+      /* REEMPLAZA 'chori.jpeg' POR LA FOTO DE TU PORTADA */
+     background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+            url('mrchoi.jpeg') center/100% no-repeat;
+      background-color: #2b1d17; /* Color de respaldo si aún no pones la foto */
+      color: #fff;
+      text-align: center;
+      padding: 5rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 1.8rem;
+      font-size: 1.1rem;
+      color: #f1f1f1;
+    }
+
+    .btn-principal {
+      display: inline-block;
+      background-color: var(--color-principal);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-principal:hover {
+      background-color: #a92626;
+    }
+
+    /* ===== 4. SECCIÓN DE PRODUCTOS ===== */
+    .contenedor {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .titulo-seccion {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .titulo-seccion h2 {
+      font-size: 2rem;
+      color: var(--color-principal);
+      margin-bottom: 0.4rem;
+    }
+
+    .titulo-seccion p {
+      color: var(--color-texto-suave);
+    }
+
+    /* Botones de filtro */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-filtro {
+      padding: 0.55rem 1.2rem;
+      border: 2px solid var(--color-principal);
+      background: transparent;
+      color: var(--color-principal);
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-filtro.activo,
+    .btn-filtro:hover {
+      background: var(--color-principal);
+      color: #fff;
+    }
+
+    /* Cuadrícula de tarjetas */
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .tarjeta-producto {
+      background: var(--color-tarjeta);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta-producto:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    .tarjeta-producto img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background-color: #e5e0d8; /* Fondo mientras carga la imagen */
+    }
+
+    .info-producto {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .etiqueta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--color-secundario);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    .info-producto h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--color-oscuro);
+    }
+
+    .info-producto p {
+      font-size: 0.92rem;
+      color: var(--color-texto-suave);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .pie-tarjeta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eee;
+      padding-top: 0.9rem;
+    }
+
+    .precio {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-principal);
+    }
+
+    .btn-pedir {
+      background-color: #25d366; /* Verde WhatsApp */
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn-pedir:hover {
+      background-color: #1da851;
+    }
+
+    /* ===== 5. PIE DE PÁGINA ===== */
+    footer {
+      background-color: var(--color-oscuro);
+      color: #ccc;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    footer h3 {
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Ajuste para celulares */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      nav a {
+        margin: 0 0.7rem;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <a href="#" class="logo">MR<span>CHORI</span></a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="hero" id="inicio">
+    <h1>Nuestros Choripanes</h1>
+    <p>Elaborados con chorizos artesanales a la plancha, pan suave por dentro crujiente por fuera y nuestras salsas de la casa.</p>
+    <a href="#catalogo" class="btn-principal">Ver la Carta</a>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="contenedor" id="catalogo">
+    <div class="titulo-seccion">
+      <h2>Carta de Choripanes</h2>
+      <p>Elige tu favorito y pídelo directo por WhatsApp.</p>
+    </div>
+
+    <!-- BOTONES DE FILTRO -->
+    <div class="filtros">
+      <button class="btn-filtro activo" onclick="filtrar('todos', this)">Todos</button>
+      <button class="btn-filtro" onclick="filtrar('clasicos', this)">Clásicos</button>
+      <button class="btn-filtro" onclick="filtrar('especiales', this)">Especiales</button>
+      <button class="btn-filtro" onclick="filtrar('combos', this)">Combos</button>
+    </div>
+
+    <!-- CUADRÍCULA DE PRODUCTOS -->
+    <div class="grid-productos" id="grid">
+
+      <!-- PRODUCTO 1 -->
+      <article class="tarjeta-producto" data-categoria="clasicos">
+        <img src="Clasico.jpeg" alt="Choripán Clásico">
+        <div class="info-producto">
+          <span class="etiqueta">Clásico</span>
+          <h3>Choripán Clásico</h3>
+          <p>Chorizo de cerdo en pan ciabatta crujiente con papas al hilo y todas sus cremas.</p>
+          <div class="pie-tarjeta">
+            <span class="precio">S/ 7.90</span>
+            <a class="btn-pedir" href="https://wa.me/51999999999?text=Hola,%20quiero%20pedir%20un%20Chorip%C3%A1n%20Cl%C3%A1sico" target="_blank">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 2 -->
+      <article class="tarjeta-producto" data-categoria="especiales">
+        <img src="Parrillero.jpeg" alt="Choripán Parrillero">
+        <div class="info-producto">
+          <span class="etiqueta">Especial</span>
+          <h3>Choripán Parrillero</h3>
+          <p>Chorizo parrillero jugoso, sabor intenso con un toque de picante acompañado con chimichurri y chicha morada.</p>
+          <div class="pie-tarjeta">
+            <span class="precio">S/ 9.90</span>
+            <a class="btn-pedir" href="https://wa.me/51999999999?text=Hola,%20quiero%20pedir%20un%20Chorip%C3%A1n%20Ahumado" target="_blank">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 3 -->
+      <article class="tarjeta-producto" data-categoria="especiales">
+        <img src="Finas.jpeg" alt="Choripán Finas Hierbas">
+        <div class="info-producto">
+          <span class="etiqueta">Clásico</span>
+          <h3>Choripán Finas Hierbas</h3>
+          <p>Chorizo artesanal a las finas hierbas, con chimichurri, mayonesa de tocino, cremas caseras y chicha morada.</p>
+          <div class="pie-tarjeta">
+            <span class="precio">S/ 9.90</span>
+            <a class="btn-pedir" href="https://wa.me/51999999999?text=Hola,%20quiero%20pedir%20un%20Chorip%C3%A1n%20Picante" target="_blank">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 4 -->
+      <article class="tarjeta-producto" data-categoria="clasicos">
+        <img src="Kilo.jpeg" alt="Hot dog Kilometrico">
+        <div class="info-producto">
+          <span class="etiqueta">Especial</span>
+          <h3>Hot dog kilometrico</h3>
+          <p>Salchicha frankfurt ahumada, pan de yema, papas al hilo, cremas caseras y chicha morada.</p>
+          <div class="pie-tarjeta">
+            <span class="precio">S/ 9.90</span>
+            <a class="btn-pedir" href="https://wa.me/51999999999?text=Hola,%20quiero%20pedir%20un%20Chorip%C3%A1n%20Alem%C3%A1n" target="_blank">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 5 -->
+      <article class="tarjeta-producto" data-categoria="especiales">
+        <img src="Royal.jpeg" alt="Choripan Royal">
+        <div class="info-producto">
+          <span class="etiqueta">Combo</span>
+          <h3>Choripan Royal</h3>
+          <p>2 Chorizos a eleccion, parrilero o finas hierbas, huevo, queso cheddar, papas al hilo, cremas caseras y chicha morada</p>
+          <div class="pie-tarjeta">
+            <span class="precio">S/ 11.90</span>
+            <a class="btn-pedir" href="https://wa.me/51999999999?text=Hola,%20quiero%20pedir%20el%20Combo%20D%C3%BAo" target="_blank">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRODUCTO 6 -->
+      <article class="tarjeta-producto" data-categoria="combos">
+        <img src="Combo.jpeg" alt="Box Familiar">
+        <div class="info-producto">
+          <span class="etiqueta">Combo Clasico</span>
+          <h3>Combo Clasico</h3>
+          <p>2 Choripanes Clasicos, papitas al hilo, cremas caseras y chicha morada.</p>
+          <div class="pie-tarjeta">
+            <span class="precio">S/ 10.90</span>
+            <a class="btn-pedir" href="https://wa.me/51999999999?text=Hola,%20quiero%20pedir%20el%20Box%20Parrillero" target="_blank">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA / CONTACTO -->
+  <footer id="contacto">
+    <h3>MR CHORI</h3>
+    <p>📍 Dirección: Av. 1ro de Mayo, Villa EL Salvador 15842</p>
+    <p>🕒 Horario: Lunes a Domingo, 11:00 am – 10:00 pm</p>
+    <p>📱 Pedidos: +51 999 999 999</p>
+  </footer>
+
+  <!-- JAVASCRIPT PARA FILTRAR PRODUCTOS -->
+  <script>
+    function filtrar(categoria, boton) {
+      // Actualiza el botón activo
+      const botones = document.querySelectorAll('.btn-filtro');
+      botones.forEach(b => b.classList.remove('activo'));
+      boton.classList.add('activo');
+
+      // Muestra u oculta las tarjetas según la categoría
+      const productos = document.querySelectorAll('.tarjeta-producto');
+      productos.forEach(producto => {
+        if (categoria === 'todos' || producto.dataset.categoria === categoria) {
+          producto.style.display = 'flex';
+        } else {
+          producto.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
